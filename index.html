@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StickerHub - Different Stickers for Everyone!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .header {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding: 2rem;
+        }
+
+        .category-btn {
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .category-btn:hover, .category-btn.active {
+            background: rgba(255, 255, 255, 0.4);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .sticker-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 2rem;
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .sticker-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sticker-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .sticker-emoji {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .sticker-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .sticker-category {
+            font-size: 0.9rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .download-btn {
+            margin-top: 1rem;
+            padding: 0.7rem 1.5rem;
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .download-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .search-box {
+            display: block;
+            width: 50%;
+            max-width: 400px;
+            margin: 2rem auto;
+            padding: 1rem;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            .sticker-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 1rem;
+            }
+            .search-box {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎨 StickerHub</h1>
+        <p>Discover & Download Different Stickers for All Your Needs!</p>
+    </div>
+
+    <input type="text" class="search-box" id="searchBox" placeholder="🔍 Search stickers...">
+
+    <div class="categories">
+        <button class="category-btn active" data-category="all">All Stickers</button>
+        <button class="category-btn" data-category="animals">Animals 🐾</button>
+        <button class="category-btn" data-category="food">Food 🍔</button>
+        <button class="category-btn" data-category="emotions">Emotions 😊</button>
+        <button class="category-btn" data-category="nature">Nature 🌿</button>
+        <button class="category-btn" data-category="travel">Travel ✈️</button>
+        <button class="category-btn" data-category="fun">Fun 🎉</button>
+    </div>
+
+    <div class="sticker-grid" id="stickerGrid">
+        <!-- Stickers will be populated by JavaScript -->
+    </div>
+
+    <script>
+        const stickers = [
+            // Animals
+            { name: "Happy Cat", emoji: "😺", category: "animals" },
+            { name: "Doggo", emoji: "🐶", category: "animals" },
+            { name: "Panda", emoji: "🐼", category: "animals" },
+            { name: "Owl", emoji: "🦉", category: "animals" },
+            { name: "Fox", emoji: "🦊", category: "animals" },
+            { name: "Penguin", emoji: "🐧", category: "animals" },
+
+            // Food
+            { name: "Pizza", emoji: "🍕", category: "food" },
+            { name: "Ice Cream", emoji: "🍦", category: "food" },
+            { name: "Burger", emoji: "🍔", category: "food" },
+            { name: "Taco", emoji: "🌮", category: "food" },
+            { name: "Sushi", emoji: "🍣", category: "food" },
+            { name: "Cake", emoji: "🎂", category: "food" },
+
+            // Emotions
+            { name: "Super Happy", emoji: "😍", category: "emotions" },
+            { name: "Laughing", emoji: "😂", category: "emotions" },
+            { name: "Love", emoji: "❤️", category: "emotions" },
+            { name: "Cool", emoji: "😎", category: "emotions" },
+            { name: "Sad", emoji: "😢", category: "emotions" },
+            { name: "Surprised", emoji: "😲", category: "emotions" },
+
+            // Nature
+            { name: "Sun", emoji: "☀️", category: "nature" },
+            { name: "Rainbow", emoji: "🌈", category: "nature" },
+            { name: "Tree", emoji: "🌳", category: "nature" },
+            { name: "Flower", emoji: "🌺", category: "nature" },
+            { name: "Mountain", emoji: "⛰️", category: "nature" },
+            { name: "Ocean", emoji: "🌊", category: "nature" },
+
+            // Travel
+            { name: "Airplane", emoji: "✈️", category: "travel" },
+            { name: "Beach", emoji: "🏖️", category: "travel" },
+            { name: "Hotel", emoji: "🏨", category: "travel" },
+            { name: "Car", emoji: "🚗", category: "travel" },
+            { name: "Train", emoji: "🚂", category: "travel" },
+            { name: "Suitcase", emoji: "🧳", category: "travel" },
+
+            // Fun
+            { name: "Party", emoji: "🎉", category: "fun" },
+            { name: "Rocket", emoji: "🚀", category: "fun" },
+            { name: "Magic", emoji: "✨", category: "fun" },
+            { name: "Game", emoji: "🎮", category: "fun" },
+            { name: "Music", emoji: "🎵", category: "fun" },
+            { name: "Dance", emoji: "💃", category: "fun" }
+        ];
+
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const stickerGrid = document.getElementById('stickerGrid');
+        const searchBox = document.getElementById('searchBox');
+        let currentCategory = 'all';
+
+        function renderStickers(category = 'all', searchTerm = '') {
+            stickerGrid.innerHTML = '';
+            const filteredStickers = stickers.filter(sticker => {
+                const matchesCategory = category === 'all' || sticker.category === category;
+                const matchesSearch = sticker.name.toLowerCase().includes(searchTerm.toLowerCase());
+                return matchesCategory && matchesSearch;
+            });
+
+            filteredStickers.forEach(sticker => {
+                const stickerCard = document.createElement('div');
+                stickerCard.className = 'sticker-card';
+                stickerCard.innerHTML = `
+                    <div class="sticker-emoji">${sticker.emoji}</div>
+                    <div class="sticker-name">${sticker.name}</div>
+                    <div class="sticker-category">${sticker.category.toUpperCase()}</div>
+                    <button class="download-btn" onclick="downloadSticker('${sticker.emoji}', '${sticker.name}')">
+                        💾 Download
+                    </button>
+                `;
+                stickerGrid.appendChild(stickerCard);
+            });
+        }
+
+        function downloadSticker(emoji, name) {
+            // Create a simple text file with the emoji for download
+            const text = `${emoji}\n\nSticker: ${name}\nCopy and paste anywhere! 🎉`;
+            const blob = new Blob([text], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${name.replace(/\s+/g, '_')}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            // Show notification
+            alert(`✅ Downloaded "${name}" sticker! 📱✨`);
+        }
+
+        // Event listeners
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentCategory = btn.dataset.category;
+                renderStickers(currentCategory, searchBox.value);
+            });
+        });
+
+        searchBox.addEventListener('input', (e) => {
+            renderStickers(currentCategory, e.target.value);
+        });
+
+        // Initial render
+        renderStickers();
+    </script>
+</body>
+</html>
